@@ -30,4 +30,20 @@ public class PhoneBookTest {
         Assertions.assertEquals(expected, actual);
     }
 
+    @Test
+    public void findByNameTest() {
+        // arrange
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("John Doe", "+380501234567");
+        phoneBook.add("Mike Tiyson", "+50501234567");
+
+        // act
+        String actual = phoneBook.findByName("Mike Tiyson");
+        String expected = "+50501234567";
+
+        // assert
+        System.out.println(expected);
+        Assertions.assertEquals(expected, actual);
+    }
+
 }
