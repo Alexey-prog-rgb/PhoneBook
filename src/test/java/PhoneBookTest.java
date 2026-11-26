@@ -36,6 +36,7 @@ public class PhoneBookTest {
         PhoneBook phoneBook = new PhoneBook();
         phoneBook.add("John Doe", "+380501234567");
         phoneBook.add("Mike Tiyson", "+50501234567");
+        phoneBook.add("Andy Smith", "+380501234567");
 
         // act
         String actual = phoneBook.findByName("Mike Tiyson");
@@ -46,4 +47,17 @@ public class PhoneBookTest {
         Assertions.assertEquals(expected, actual);
     }
 
+    @Test
+    public void printAllNamesTest() {
+        // arrange
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("John Doe", "+380501234567");
+        phoneBook.add("Mike Tiyson", "+50501234567");
+        phoneBook.add("Andy Smith", "+380501234567");
+
+        // act
+        phoneBook.printAllNames();
+
+        // assert
+    }
 }

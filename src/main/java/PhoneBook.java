@@ -33,4 +33,10 @@ public class PhoneBook {
     public String findByName(String name){
         return book.get(name);
     }
+
+    public void printAllNames(){
+        book.entrySet().stream()
+                .sorted((p1, p2) -> p1.getKey().compareTo(p2.getKey()))
+                .forEach(System.out::println);
+    }
 }
