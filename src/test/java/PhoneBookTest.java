@@ -15,7 +15,7 @@ public class PhoneBookTest {
     }
 
     @Test
-    public void findNumberTest() {
+    public void findByNumberTest() {
         // arrange
         PhoneBook phoneBook = new PhoneBook();
         phoneBook.add("John Doe", "+380501234567");
@@ -26,6 +26,7 @@ public class PhoneBookTest {
         String expected = "Mike Tiyson";
 
         // assert
+        System.out.println(expected);
         Assertions.assertEquals(expected, actual);
     }
 

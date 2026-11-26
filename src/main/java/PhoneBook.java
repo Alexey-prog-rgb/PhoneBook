@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class PhoneBook {
     Map<String, String> book = new HashMap<>();
@@ -15,6 +16,17 @@ public class PhoneBook {
     }
 
     public String findByNumber(String number){
-        return null;
+        if(!book.values().contains(number)){
+            return null;
+        }
+
+        Optional<Map.Entry<String, String>> entry = book.entrySet().stream()
+                .filter((e) -> e.getValue().equals(number))
+                .findFirst();
+        if(!entry.isPresent()){
+            return null;
+        }else{
+            return entry.get().getKey();
+        }
     }
 }
